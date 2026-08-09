@@ -25,3 +25,21 @@ Lag_PM2.5: What was the pollution yesterday? (df['PM2.5'].shift(1))
 Rolling_Temp: The 7-day temperature average. (df['Temp'].rolling(7).mean())
 
 Data Synthesis (SMOTE): Filter your target variable (AQI) into categories (Good, Moderate, Severe). Because "Severe" days are rare, run the SMOTE() function from the imbalanced-learn library. It magically duplicates and alters the minority class so your model trains better.
+
+
+Phase 3: The Multi-Stage Modeling (Estimated time: 3 hours)
+You aren't writing models from scratch. You are importing them, fitting them, and printing the score.
+
+Module A (Regression - Predicting the exact AQI number):
+
+Drop the classification target.
+
+Train a Multiple Linear Regression (as a baseline so you can say you did it).
+
+Train an XGBoost Regressor (This is your actual model. It will ignore the dummy variable trap entirely and eat up the one-hot encoded columns perfectly).
+
+Module B (Classification - Predicting the Hazard Level):
+
+Drop the numerical target, keep the Risk Category (Good, Moderate, Severe).
+
+Train a Random Forest Classifier on the SMOTE-enhanced data.
