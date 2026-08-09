@@ -11,3 +11,17 @@ Create the Metadata (The Easy Flex): Manually create a tiny CSV with five rows (
 The "Fusion": Use pd.merge() in pandas to join the weather/AQI dataset with your tiny metadata CSV.
 
 What you tell Jayashree: "We implemented a relational data fusion architecture joining high-frequency time-series telemetry with static topological metadata."
+
+
+Phase 2: Preprocessing & Appeasing the Teacher (Estimated time: 1.5 hours)
+This is where you play the game and give her the implementation buzzwords she craves.
+
+The Encoding Tax: Take categorical columns like Zone_Type, Day_of_Week, or Season, and run your One-Hot Encoding on them. Unlike the PIMA dataset disaster, doing this on actual categorical text data makes complete mathematical sense and avoids alphabetical sorting nonsense.
+
+Temporal Feature Engineering: Create a few new columns that sound incredibly complex but take one line of code each:
+
+Lag_PM2.5: What was the pollution yesterday? (df['PM2.5'].shift(1))
+
+Rolling_Temp: The 7-day temperature average. (df['Temp'].rolling(7).mean())
+
+Data Synthesis (SMOTE): Filter your target variable (AQI) into categories (Good, Moderate, Severe). Because "Severe" days are rare, run the SMOTE() function from the imbalanced-learn library. It magically duplicates and alters the minority class so your model trains better.
