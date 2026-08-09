@@ -43,3 +43,13 @@ Module B (Classification - Predicting the Hazard Level):
 Drop the numerical target, keep the Risk Category (Good, Moderate, Severe).
 
 Train a Random Forest Classifier on the SMOTE-enhanced data.
+
+
+Phase 4: The Presentation / Output (Estimated time: 2 hours)
+The models will train in seconds. You will spend this time making the Jupyter Notebook look expensive.
+
+Correlation Heatmaps: Use seaborn to generate a massive, colorful correlation matrix of all your fused features.
+
+Feature Importance Plot: XGBoost and Random Forest have a built-in .feature_importances_ attribute. Plot this as a bar chart. It proves to the teacher why the model makes its decisions (e.g., "Traffic density is a 40% driver of PM2.5 spikes").
+
+The Metrics Table: Create a neat dataframe comparing the R-squared of your regression models and the F1-scores of your classification models.
