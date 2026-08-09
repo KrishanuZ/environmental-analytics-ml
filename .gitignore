@@ -4,3 +4,7 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+
+# Ignore the raw dataset:
+01-data/01-raw/INDIA_AQI_COMPLETE_20251126.csv
