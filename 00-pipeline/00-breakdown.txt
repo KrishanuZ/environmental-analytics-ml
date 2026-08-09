@@ -1,0 +1,7 @@
+Multi-Stage: You are running two models (XGBoost for the exact number, Random Forest for the safety label).
+
+Data Fusion: You merged the Kaggle weather data with your custom Pune zoning metadata.
+
+Spatio-Temporal Regression: Predicting the exact AQI/PM2.5 number based on time and location.
+
+Hazard Anomaly Classification: Predicting the discrete safety category (Good, Severe, Hazardous).
