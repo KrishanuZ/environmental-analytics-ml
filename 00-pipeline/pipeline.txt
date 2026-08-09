@@ -1,0 +1,13 @@
+Phase 1: Data Acquisition & "Fusion" (Estimated time: 2 hours)
+
+You are not going to scrape the web or deal with APIs. You are going to download pre-cleaned CSVs and smash them together.
+
+Get the Base Data: Download the "Air Quality Dataset: Indian Cities (2022-2025)" from Kaggle.
+
+Hyper-Localize It: Filter the dataset to only include rows where the city is Pune. This instantly turns a generic Kaggle project into a "Localized Urban Micro-climate Study." You'll be working with data from specific monitors like Shivajinagar or Karve Road.
+
+Create the Metadata (The Easy Flex): Manually create a tiny CSV with five rows (one for each Pune monitoring station in your dataset). Add columns like Station_Name, Zone_Type (Commercial, Residential, Traffic), and Distance_to_Highway.
+
+The "Fusion": Use pd.merge() in pandas to join the weather/AQI dataset with your tiny metadata CSV.
+
+What you tell Jayashree: "We implemented a relational data fusion architecture joining high-frequency time-series telemetry with static topological metadata."
