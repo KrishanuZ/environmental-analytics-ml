@@ -7,4 +7,4 @@ __pycache__/
 
 
 # Ignore the raw dataset:
-01-data/01-raw/INDIA_AQI_COMPLETE_20251126.csv
+01-Dataset/01-raw/INDIA_AQI_COMPLETE_20251126.csv
