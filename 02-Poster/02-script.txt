@@ -1,0 +1,49 @@
+Person 1: The Problem & Data Engineering Lead [Bala]
+
+
+What they explain: The problem statement, data collection, cleaning, and preparation phase.  
+Your script / talking points for them:
+
+Problem Statement: Explain why traditional monitoring relies on outdated, monolithic thresholds and misses micro-climate variance.
+
+Data & Telemetry: Introduce the raw dataset, explaining that you are using timestamped time-series telemetry (air quality and weather parameters).
+Preprocessing: Walk through the data engineering steps shown at the bottom of the workflow:
+
+1) Harmonization & KNN Imputation: Explain that sensor missing values were filled using spatial $K=5$ KNN imputation to preserve the data's covariance structure.
+2) Feature Engineering: Explain the creation of autoregressive lag features (like 24-hour rolling averages) and anthropogenic interaction metrics.
+3) In-Fold SMOTE: Explain that Synthetic Minority Over-sampling was applied strictly inside training folds to handle class imbalance for rare severe hazard days without causing target leakage.
+
+
+
+
+Person 2: The Model Architect [Krishanu]
+
+What they explain: The baseline algorithms, the model progression, and why you scaled up to advanced tree-based boosting.
+Your script / talking points for them:
+
+The Progression & Benchmarking: Walk through the exact progression you just mapped out:
+
+1) The Linear Baseline: Start by mentioning you tested basic linear models (Multiple Linear Regression / Logistic Regression) and realized they failed because environmental data is fundamentally non-linear.
+2) The SVM Benchmark: Explain that you tested Support Vector Machines (SVM for classification / SVR for regression), but they struggled with high-dimensional noise and complex overlapping boundaries.
+3) The Ensemble Upgrade: Explain the shift to tree-based models. For classification, you use Random Forest (bagging independent trees to create a stable committee vote for hazard categories).
+4) The Ultimate Regressor (XGBoost): Explain that for continuous numeric prediction ($PM_{2.5}$ / AQI), you deployed XGBoost. Because it uses sequential error-correction (boosting) via second-order Taylor approximations, it iteratively corrects the mistakes of previous trees and applies built-in L1/L2 regularization to prevent overfitting.
+
+
+The System Architecture: Point to the right side of the poster and explain how Path A (Telemetry) and Path B (Topological Metadata) feed into the Dual-Output Pipeline simultaneously.
+
+
+
+
+Person 3: [Soham]
+
+What they explain: The target outputs, pipeline capabilities, business/public health impact, and documentation structure.
+Your script / talking points for them:
+
+Documentation & Repository: Explain that the project is structured following strict software engineering practices—using clear directory segmentation (01-raw, 02-processed, 02-notebooks), complete .gitignore protocols for heavy datasets, and a fully documented README.md for team reproducibility.
+
+Dual Target Outputs: Walk through the final deliverables of the system:
+
+1) Module A (Regression): Outputs exact continuous $PM_{2.5}$ and AQI values.
+2) Module B (Classification): Maps the data into actionable public health tiers (Good, Moderate, Severe, Hazardous).
+
+Real-World Impact & Conclusion: Conclude with the bottom banner—explaining that the system is engineered for low latency (sub-15ms execution) to provide real-time, preventative decision support for urban environmental monitoring.
