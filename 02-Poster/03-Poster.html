@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Analytics AI: A Multi-Stage Data Fusion Architecture for Urban Environmental Monitoring</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root{
+    --ink:#0B1220;
+    --body:#3A4459;
+    --muted:#697386;
+    --line:#E4E7EC;
+    --surface:#FFFFFF;
+    --page:#F3F4F7;
+
+    --red:#B3261E;      --red-bg:#FBF2F1;   --red-line:#EDD3D0;
+    --blue:#1D4693;     --blue-bg:#F2F6FC;  --blue-line:#D8E2F3;
+    --amber:#A6540C;    --amber-bg:#FCF6EC; --amber-line:#EFDFC2;
+    --purple:#5B3AA6;   --purple-bg:#F5F2FB;--purple-line:#DED3F1;
+    --green:#0F7A55;    --green-bg:#EFF8F3; --green-line:#CDE8DA;
+  }
+
+  * { box-sizing: border-box; }
+
+  body{
+    font-family:'Inter',sans-serif;
+    background-color:var(--page);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(11,18,32,0.055) 1px, transparent 0);
+    background-size: 22px 22px;
+    margin:0;
+    padding:2.5rem 1rem;
+    display:flex;
+    justify-content:center;
+    color:var(--ink);
+  }
+
+  h1,h2,h3,.font-display{ font-family:'Space Grotesk', sans-serif; }
+  .font-mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+
+  .poster-container{
+    width:960px;
+    background-color:var(--surface);
+    padding:44px;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 24px 48px -16px rgba(16,24,40,0.16);
+    border:1px solid var(--line);
+    border-radius:18px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .icon{ display:inline-flex; flex-shrink:0; }
+  .icon svg{ width:100%; height:100%; }
+
+  .section-header{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    font-weight:600; text-transform:uppercase; letter-spacing:0.08em;
+    font-size:0.78rem; margin-bottom:18px; color:var(--ink);
+  }
+  .section-header .icon{ width:16px; height:16px; }
+
+  .box{
+    border-radius:14px;
+    background-color:var(--surface);
+    padding:24px;
+    border:1px solid var(--line);
+  }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; font-weight:600; letter-spacing:0.06em;
+    padding:5px 14px; border-radius:999px;
+    background:var(--surface); border:1px solid var(--line); color:var(--muted);
+  }
+
+  .list-item-index{
+    background-color:var(--blue);
+    color:#fff;
+    border-radius:50%;
+    width:22px; height:22px;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; font-weight:600;
+    flex-shrink:0;
+  }
+
+  .divider-arrow{ display:flex; justify-content:center; color:#B9BFCC; }
+  .divider-arrow .icon{ width:14px; height:14px; }
+
+  .flow-node{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    font-size:10px; font-weight:600; color:var(--muted);
+    letter-spacing:0.01em;
+  }
+  .flow-node .icon-circle{
+    background:var(--surface); border:1px solid var(--blue-line);
+    border-radius:999px; width:36px; height:36px;
+    display:flex; align-items:center; justify-content:center; color:var(--blue);
+  }
+  .flow-node .icon-circle.is-final{ border-color:var(--green-line); color:var(--green); }
+  .flow-node .icon-circle svg{ width:16px; height:16px; }
+
+  /* header watermark: sensor / monitoring grid motif */
+  .header-watermark{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="poster-container flex flex-col">
+
+  <!-- HEADER -->
+  <header class="relative text-center mb-9 pb-8 border-b border-gray-200">
+    <svg class="header-watermark" viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <g stroke="#1D4693" stroke-width="1" opacity="0.10">
+        <line x1="0" y1="40" x2="960" y2="40"/><line x1="0" y1="90" x2="960" y2="90"/>
+        <line x1="0" y1="140" x2="960" y2="140"/><line x1="0" y1="190" x2="960" y2="190"/>
+        <line x1="80" y1="0" x2="80" y2="260"/><line x1="240" y1="0" x2="240" y2="260"/>
+        <line x1="400" y1="0" x2="400" y2="260"/><line x1="560" y1="0" x2="560" y2="260"/>
+        <line x1="720" y1="0" x2="720" y2="260"/><line x1="880" y1="0" x2="880" y2="260"/>
+      </g>
+      <g stroke="#1D4693" stroke-width="1.1" opacity="0.16">
+        <line x1="80" y1="40" x2="240" y2="90"/>
+        <line x1="240" y1="90" x2="400" y2="45"/>
+        <line x1="560" y1="90" x2="720" y2="40"/>
+        <line x1="720" y1="40" x2="880" y2="95"/>
+        <line x1="400" y1="45" x2="560" y2="90"/>
+        <line x1="140" y1="190" x2="300" y2="150"/>
+        <line x1="620" y1="160" x2="800" y2="190"/>
+      </g>
+      <g fill="#1D4693" opacity="0.22">
+        <circle cx="80" cy="40" r="3.5"/><circle cx="240" cy="90" r="3.5"/>
+        <circle cx="400" cy="45" r="3.5"/><circle cx="560" cy="90" r="3.5"/>
+        <circle cx="720" cy="40" r="3.5"/><circle cx="880" cy="95" r="3.5"/>
+        <circle cx="140" cy="190" r="3.5"/><circle cx="300" cy="150" r="3.5"/>
+        <circle cx="620" cy="160" r="3.5"/><circle cx="800" cy="190" r="3.5"/>
+      </g>
+    </svg>
+
+    <div class="relative z-10">
+      <p class="font-mono text-[11px] font-semibold tracking-[0.2em] text-blue-800/70 uppercase mb-3">Urban Analytics AI</p>
+      <h1 class="text-[27px] leading-tight font-bold text-[color:var(--ink)] mb-3 tracking-tight max-w-3xl mx-auto">
+        A Multi-Stage Data Fusion Architecture for Urban Environmental Monitoring
+      </h1>
+      <p class="text-[15px] font-medium text-gray-500 italic mb-5">
+        Integrating Spatio-Temporal Regression and Hazard Anomaly Classification
+      </p>
+      <span class="eyebrow">
+        <span class="text-blue-800 font-semibold">Domain</span>
+        <span class="text-gray-300">/</span>
+        Machine Learning &amp; Data Engineering
+      </span>
+    </div>
+  </header>
+
+  <!-- PROBLEM STATEMENT -->
+  <div class="box relative mb-9" style="background:var(--red-bg); border-color:var(--red-line);">
+    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-white px-5 py-1.5 rounded-full text-xs font-semibold shadow-sm flex items-center gap-2"
+         style="border:1px solid var(--red-line); color:var(--red);">
+      <span class="icon" style="width:14px;height:14px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </span>
+      Problem Statement
+    </div>
+    <div class="grid grid-cols-3 gap-7 text-center mt-3">
+      <div>
+        <div class="icon mx-auto mb-2.5" style="width:26px;height:26px;color:var(--red);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l-3 6a3 3 0 0 0 6 0l-3-6zm14 0l-3 6a3 3 0 0 0 6 0l-3-6zM5 7h14M8 21h8"/></svg>
+        </div>
+        <h3 class="font-semibold mb-1 text-[13px]" style="color:var(--red);">Monolithic Thresholds</h3>
+        <p class="text-[12px] text-gray-600 leading-snug">Traditional CDSS rely on monolithic binary alerts based solely on meteorological data, ignoring anthropogenic impacts.</p>
+      </div>
+      <div>
+        <div class="icon mx-auto mb-2.5" style="width:26px;height:26px;color:var(--red);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="font-semibold mb-1 text-[13px]" style="color:var(--red);">Micro-Climate Blindness</h3>
+        <p class="text-[12px] text-gray-600 leading-snug">Fails to capture variance prevalent in dense urban centers, characterized by extreme local density shifts.</p>
+      </div>
+      <div>
+        <div class="icon mx-auto mb-2.5" style="width:26px;height:26px;color:var(--red);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <h3 class="font-semibold mb-1 text-[13px]" style="color:var(--red);">Isolated Prediction Silos</h3>
+        <p class="text-[12px] text-gray-600 leading-snug">Current architectures fail to unify precise numeric pollution forecasting with actionable hazard categorizations.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-COLUMN GRID -->
+  <div class="grid grid-cols-2 gap-8 items-start flex-grow">
+
+    <!-- LEFT COLUMN -->
+    <div class="flex flex-col gap-6">
+
+      <!-- Objectives -->
+      <div class="box" style="background:var(--blue-bg); border-color:var(--blue-line);">
+        <div class="section-header" style="color:var(--blue);">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          Objectives
+        </div>
+        <div class="space-y-4 mt-2">
+          <div class="flex gap-3">
+            <div class="list-item-index mt-0.5">1</div>
+            <div>
+              <strong class="text-sm text-gray-900 block mb-0.5">Multi-Source Harmonization</strong>
+              <p class="text-xs text-gray-600 leading-relaxed">Link unlinked datasets (Telemetry, Mobility, Zoning) using shared spatial physical bridge markers.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="list-item-index mt-0.5">2</div>
+            <div>
+              <strong class="text-sm text-gray-900 block mb-0.5">Spatio-Temporal Feature Engine</strong>
+              <p class="text-xs text-gray-600 leading-relaxed">Map non-linear continuous intensity scores for Temp/Humidity alongside static topological constraints.</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="list-item-index mt-0.5">3</div>
+            <div>
+              <strong class="text-sm text-gray-900 block mb-0.5">Multi-Stage Risk Engine</strong>
+              <p class="text-xs text-gray-600 leading-relaxed">Architect a dual-path pipeline computing exact numerical outputs and hazard categorizations simultaneously.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology -->
+      <div class="box" style="background:#FAFAFB; border-color:var(--line);">
+        <div class="section-header">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          Methodology
+        </div>
+        <div class="space-y-4 mt-2 text-xs">
+          <div>
+            <strong class="block mb-1 text-[13px]" style="color:var(--blue);">Feature Engineering &amp; Integration</strong>
+            <p class="text-gray-700 leading-relaxed">Combined telemetry arrays with engineered autoregressive terms (Lag-24h, rolling averages) as explicit model features.</p>
+          </div>
+          <hr class="border-gray-200">
+          <div>
+            <strong class="block mb-1 text-[13px]" style="color:var(--blue);">Target Balancing (SMOTE)</strong>
+            <p class="text-gray-700 leading-relaxed">Applied Synthetic Minority Over-sampling strictly within training boundaries to prevent target leakage on rare hazard days.</p>
+          </div>
+          <hr class="border-gray-200">
+          <div>
+            <strong class="block mb-1 text-[13px]" style="color:var(--blue);">Gradient Boosting Optimization</strong>
+            <p class="text-gray-700 leading-relaxed">Utilizes second-order Taylor approximations (Hessian/Gradient) to optimize tree leaf weights dynamically, immune to dummy variable traps.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data & Validation -->
+      <div class="box h-full" style="background:var(--amber-bg); border-color:var(--amber-line);">
+        <div class="section-header" style="color:var(--amber);">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></span>
+          Data &amp; Validation
+        </div>
+        <ul class="text-xs text-gray-700 list-none space-y-3 mt-2">
+          <li class="relative pl-4 before:content-['•'] before:absolute before:left-0" style="--tw-content:'•';" >
+            <span class="absolute left-0" style="color:var(--amber);">&bull;</span>
+            <strong>Algorithm Choice:</strong> Validated XGBoost due to L1/L2 regularization capabilities on inherently noisy sensor arrays.
+          </li>
+          <li class="relative pl-4">
+            <span class="absolute left-0" style="color:var(--amber);">&bull;</span>
+            <strong>Feature Integrity:</strong> Maintained covariance structure via K-Nearest Neighbors (KNN) spatial imputation instead of mean-dropping.
+          </li>
+          <li class="relative pl-4">
+            <span class="absolute left-0" style="color:var(--amber);">&bull;</span>
+            <strong>Tree-Based Bypass:</strong> Ensembles chosen to bypass multicollinearity traps present in standard linear urban models.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="flex flex-col gap-6">
+
+      <!-- Contributions -->
+      <div class="box" style="background:var(--blue-bg); border-color:var(--blue-line);">
+        <div class="section-header" style="color:var(--blue);">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.4 1 1.2 1 2.1v.2h6v-.2c0-.9.4-1.7 1-2.1A7 7 0 0 0 12 2z"/></svg></span>
+          Contributions
+        </div>
+        <div class="space-y-4 mt-2">
+          <div class="flex gap-3.5 items-start">
+            <div class="icon mt-0.5" style="width:20px;height:20px;color:var(--blue);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg>
+            </div>
+            <div>
+              <strong class="text-sm text-gray-900 block mb-0.5">Continuous Precursor Mapping</strong>
+              <p class="text-xs text-gray-600 leading-relaxed">Replaces static lookups with dynamic mapping based on localized metrics.</p>
+            </div>
+          </div>
+          <div class="flex gap-3.5 items-start">
+            <div class="icon mt-0.5" style="width:20px;height:20px;color:var(--blue);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.5"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L12.5 19.5"/></svg>
+            </div>
+            <div>
+              <strong class="text-sm text-gray-900 block mb-0.5">Cross-Domain Interaction</strong>
+              <p class="text-xs text-gray-600 leading-relaxed">Integrates environmental telemetry directly with anthropogenic street-level stress.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Architecture -->
+      <div class="box relative" style="background:#fff; border-color:var(--blue-line);">
+        <div class="section-header" style="color:var(--blue);">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+          System Architecture
+        </div>
+
+        <div class="flex flex-col items-center mt-3 w-full text-[11px]">
+
+          <div class="flex w-full justify-between gap-3 mb-1.5">
+            <div class="rounded-lg p-2.5 w-1/2 text-center" style="border:1px solid var(--line); background:#F9FAFB;">
+              <strong class="font-mono text-gray-800 text-[11px]">PATH A</strong><br><span class="text-gray-500">Time-Series Telemetry</span>
+            </div>
+            <div class="rounded-lg p-2.5 w-1/2 text-center" style="border:1px solid var(--line); background:#F9FAFB;">
+              <strong class="font-mono text-gray-800 text-[11px]">PATH B</strong><br><span class="text-gray-500">Topological Metadata</span>
+            </div>
+          </div>
+
+          <div class="divider-arrow py-0.5"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></span></div>
+
+          <div class="rounded-lg p-3 w-full text-center my-0.5" style="border:1px solid var(--blue-line); background:var(--blue-bg);">
+            <strong class="text-[13px] block mb-0.5" style="color:var(--blue);">Feature Fusion Layer</strong>
+            <span class="text-gray-600 text-[11px]">Meteorological + Zonal + Interaction Features</span>
+          </div>
+
+          <div class="divider-arrow py-0.5"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></span></div>
+
+          <div class="rounded-lg p-3 w-full text-center my-0.5" style="border:1px solid var(--amber-line); background:var(--amber-bg);">
+            <strong class="text-[13px] block mb-0.5" style="color:var(--amber);">Augmentation Layer (In-Fold)</strong>
+            <span class="text-gray-600 text-[11px]">IQR Capping + SMOTE Generation</span>
+          </div>
+
+          <div class="divider-arrow py-0.5"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></span></div>
+
+          <div class="flex w-full justify-between gap-3 my-0.5">
+            <div class="rounded-lg p-3 w-1/2 text-center" style="border:1px solid #C3D3F2; background:#E7EEFB;">
+              <strong class="block text-[11px] mb-1" style="color:var(--blue);">MODULE A &middot; Continuous</strong>
