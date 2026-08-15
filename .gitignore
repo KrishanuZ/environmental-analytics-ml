@@ -5,6 +5,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-
-# Raw dataset:
-01-Dataset/01-raw/INDIA_AQI_COMPLETE_20251126.csv
+# Ignore all images and datasets, to avoid bloating
+*.png
+*.csv
