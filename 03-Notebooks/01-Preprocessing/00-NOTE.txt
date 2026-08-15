@@ -1,0 +1,6 @@
+AQI Values: 
+
+One Bin: Severe
+This data is minorty class.
+
+Avoid dropping them.
