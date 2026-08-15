@@ -11,9 +11,7 @@
 
 ---
 
-## Research Papers
+## Pre Processing
 
-* **Links**:
-  *[https://aaqr.org/articles/aaqr-19-08-oa-0408]
-  *[https://www.researchgate.net/publication/385565078_Random_Forest_Algorithm_to_Measure_the_Air_Pollution_Standard_Index]
-  * [https://egusphere.copernicus.org/preprints/2025/egusphere-2024-4056/]
+* **Localization**: The dataset has been locallized to `Mumbai` city only, with `29040` entries.
+* **NULL features**: `Temp_80m_C`, `Temp_120m_C`, `Temp_180m_C`, `Wind_Speed_80m_kmh`, `Wind_Speed_120m_kmh`, `UV_Index`, `NH3_ugm3`, `Inversion_Strength_C` have been dropped due to zero entries.
