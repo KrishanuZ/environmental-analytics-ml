@@ -15,3 +15,5 @@
 
 * **Localization**: The dataset has been locallized to `Mumbai` city only, with `29040` entries.
 * **NULL features**: `Temp_80m_C`, `Temp_120m_C`, `Temp_180m_C`, `Wind_Speed_80m_kmh`, `Wind_Speed_120m_kmh`, `UV_Index`, `NH3_ugm3`, `Inversion_Strength_C` have been dropped due to zero entries.
+* **Data Leak**: Dropped `US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25` and `EU_AQI_PM10` to prevent data leakage.
+* **Zero Variance**: Dropped `Temp_Inversion` to remove dummy features.
