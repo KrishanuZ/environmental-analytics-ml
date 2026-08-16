@@ -18,3 +18,7 @@
 * **Data Leak**: Dropped `US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25`, `EU_AQI_PM10` and `PM25_Category_India` to prevent data leakage.
 * **Zero Variance Columns**: Dropped `City`, `State` and `Temp_Inversion` to remove dummy features.
 * **Subset Drop**: Drop the `5` rows where `US_AQI` and `AQI_Category` had NULL entries.
+* **Feature Engineering** :
+  * **Datetime**: Dropped as its consituents were present as separate features.
+  * **One Hot Encoding**: Done for categorial columns(`Season`, `Time_of_Day`, `Humidity_Category`, `Wind_Category`)
+  * **Day_Name**: Dropped instead of One Hot Encoding, in order not to generate extra columns.
