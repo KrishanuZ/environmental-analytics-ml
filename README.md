@@ -22,3 +22,16 @@
   * **Datetime**: Dropped as its consituents were present as separate features.
   * **One Hot Encoding**: Done for categorial columns(`Season`, `Time_of_Day`, `Humidity_Category`, `Wind_Category`)
   * **Day_Name**: Dropped instead of One Hot Encoding, in order not to generate extra columns.
+
+---
+
+## Training the Model
+
+* **Target Features**: `US_AQI`, `AQI_Category`
+
+### **Pipeline 1:**
+
+* **Models used**: Decision Tree -> RandomForest -> XGBoost
+* **Evaluation Strategy**:
+  * **Regression** (`US_AQI`): R-Squared (R2) and Mean Absolute Error (MAE).
+  * **Classification** (`AQI_Category`): Recall-focused evaluation handling extreme class imbalance via SMOTE.
