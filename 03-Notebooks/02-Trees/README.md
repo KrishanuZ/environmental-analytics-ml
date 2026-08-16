@@ -13,3 +13,12 @@
   * **Macro Avg Recall**: `76%`
   * **Macro Avg F1-Score**: `76%`
 * **Insight**: The model slaps `Moderate` during prediction.
+
+### Iteration 2
+
+* **Model**: Baseline Decision Tree(using SMOTE)
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score**: `84.55%`(`+0.1%`)
+  * **Macro Avg Recall**: `82%`(`+6%)
+  * **Macro Avg F1-Score**: `80%`(`+4%`)
+* **Insight**: The model stops guessing `Moderate` and takes risks on the Minority classes. (`Hazardous` has a recall of `100%)
