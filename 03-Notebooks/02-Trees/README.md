@@ -2,7 +2,7 @@
 
 ## Decision Tree
 
-### Iteration 1
+### Iteration 1(DT)
 
 * **Model**: Baseline Decision Tree.
 * **Regression**: `US_AQI`
@@ -14,7 +14,7 @@
   * **Macro Avg F1-Score**: `76%`
 * **Insight**: The model slaps `Moderate` during prediction.
 
-### Iteration 2
+### Iteration 2(DT)
 
 * **Model**: Baseline Decision Tree(using SMOTE)
 * **Classifier**: `AQI_Category`
@@ -23,7 +23,7 @@
   * **Macro Avg F1-Score**: `80%`(+4%)
 * **Insight**: The model stops guessing `Moderate` and takes risks on the Minority classes. (`Hazardous` has a recall of 100%)
 
-### Iteration 3
+### Iteration 3(DT)
 
 * **Model**: Tuned Decision Tree
 * **Regression**: `US_AQI`
