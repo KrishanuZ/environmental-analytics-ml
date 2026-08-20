@@ -3,4 +3,38 @@
 ## Decision Tree
 
 * **Model**: Baseline Decision Tree.
-* **Sampling Techniques Used**: SMOTE.
+* **Regression**: `US_AQI`
+  * **R2 Score**: `86.81%`
+  * **Mean Absolute Error**: `10.08` AQI points
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score**: `84.45%`
+  * **Macro Avg Recall**: `76%`
+  * **Macro Avg F1-Score**: `76%`
+* **Insight**: The model slaps `Moderate` during prediction.
+
+### Iteration 2
+
+* **Model**: Baseline Decision Tree(using SMOTE)
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score**: `84.55%`(+0.1%)
+  * **Macro Avg Recall**: `82%`(`+6%)
+  * **Macro Avg F1-Score**: `80%`(+4%)
+* **Insight**: The model stops guessing `Moderate` and takes risks on the Minority classes. (`Hazardous` has a recall of 100%)
+
+### Iteration 3
+
+* **Model**: Tuned Decision Tree
+* **Regression**: `US_AQI`
+  * **R2 Score**: `88.25%`(+1.44%)
+  * **Mean Absolute Error**: `10.76`(+0.71) AQI points
+
+---
+
+## Random Forest
+
+### Iteration 1(RF)
+
+* **Model**: Baseline Random Forest.
+* **Regression**: `US_AQI`
+  * **R2 Score**: `94.0379%`(+7.23%)
+  * **Mean Absolute Error**: `7.7677`(-2.403) AQI points.
