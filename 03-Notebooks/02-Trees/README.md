@@ -29,3 +29,14 @@
 * **Regression**: `US_AQI`
   * **R2 Score**: `88.25%`(+1.44%)
   * **Mean Absolute Error**: `10.76`(+0.71) AQI points
+
+---
+
+## Random Forest
+
+### Iteration 1(RF)
+
+* **Model**: Baseline Random Forest.
+* **Regression**: `US_AQI`
+  * **R2 Score**: `94.0379%`(+7.23%)
+  * **Mean Absolute Error**: `7.7677`(-2.403) AQI points.
