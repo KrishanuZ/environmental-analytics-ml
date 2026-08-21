@@ -49,6 +49,8 @@
 * **Model**: Baseline Random Forest(using SMOTE)
 * **Classifier**: `AQI_Category`
   * **Accuracy Score**: `91.6652%`(+7.2152%)
+  * **Macro Average Recall**: `90%`(+14%)
+  * **Macro Average F1-Score**: `91%`(+15%)
 * **Insights**:
   * Cured Accuracy Paradox(even achieved a slight better accuracy from the baseline model)
   * Increased `Recall` for all the classes.
