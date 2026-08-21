@@ -27,8 +27,8 @@
 
 * **Model**: Tuned Decision Tree
 * **Regression**: `US_AQI`
-  * **R2 Score**: `88.25%`(+1.44%)
-  * **Mean Absolute Error**: `10.76`(+0.71) AQI points
+  * **R2 Score**: `88.2460%`(+1.436%)
+  * **Mean Absolute Error**: `10.7590`(+0.679) AQI points
 
 ---
 
