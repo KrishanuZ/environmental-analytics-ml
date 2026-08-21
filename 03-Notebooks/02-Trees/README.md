@@ -43,3 +43,13 @@
 * **Insight**:
   * The model slaps `Moderate` because the trees grow infinitely in depth.
   * **Anomaly**: `Hazardous` class has a better recall than `Good`, even with a drastically lower support count.
+
+### Iteration 2(RF)
+
+* **Model**: Baseline Random Forest(using SMOTE)
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score**: `91.6652%`(+7.2152%)
+* **Insights**:
+  * Cured Accuracy Paradox(even achieved a slight better accuracy from the baseline model)
+  * Increased `Recall` for all the classes.
+  * Model knows what `Hazardous` class is.
