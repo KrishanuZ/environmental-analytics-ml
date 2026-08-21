@@ -40,6 +40,10 @@
 * **Regression**: `US_AQI`
   * **R2 Score**: `94.0379%`(+7.23%)
   * **Mean Absolute Error**: `7.7677`(-2.403) AQI points.
+* **Classification**: `AQI_Category`
+  * **Accuracy**: `91.1831%`(+6.7331%)
+  * **Macro Average Recall**: `82%`(+6%)
+  * **Macro Average F1-Score**: `85%`(+9%)
 * **Insight**:
   * The model slaps `Moderate` because the trees grow infinitely in depth.
   * **Anomaly**: `Hazardous` class has a better recall than `Good`, even with a drastically lower support count.
