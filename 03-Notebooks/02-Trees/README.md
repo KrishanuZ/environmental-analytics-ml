@@ -34,6 +34,10 @@
   * **Macro Average Recall**: `74%`(-2%)
   * **Macro Average F1-Score**: `74%`(-2%)
 
+  **Conclusion:**
+  * Decision Tree stays balanced for the Regression part, but it memorizes the data for the Classification part.
+  * Even after selecting the best parameter settings using `GridSearchCV`, it results in overfitting. The best setting is still `None`(or maximum avaiable depth).
+
 ---
 
 ## Random Forest
