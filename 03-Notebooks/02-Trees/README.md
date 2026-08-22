@@ -67,3 +67,37 @@
   * Cured Accuracy Paradox(even achieved a slight better accuracy from the baseline model)
   * Increased `Recall` for all the classes.
   * Model knows what `Hazardous` class is.
+
+### Iteration 3(RF)
+
+* **Model**: Tuned Random Forest(using SMOTE)
+* **Regressor** `US_AQI`
+  * **R2 Score:** `93.8545%`(+7.0445%)
+  * **Mean Asbolute Error**: `7.8608`(-2.2192) AQI points
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score:** `90.8903%`(+6.4403%)
+  * **Macro Average Recall**: `90%`(+14%)
+  * **Macro Average F1-Score**: `88%`(+12%)
+* **Insights**:
+  * GridSearchCV chooses the best depth of the tree as `30` rather than `None`.
+  * Best Fold's Score:
+    * For `Regression`(Using GridSearchCV): `93.1824%`
+    * For `Classification`(Using RandomizedSearchCV): `96.9054%`
+  * For Classification, the model learns more about the minority classes and takes more risks in predicing them.(Increased Recall)
+
+---
+
+## XGBoost
+
+### Iteration 1(XGB)
+
+* **Model**: Baseline XGBoost.
+* **Regression**: `US_AQI`
+  * **R2 Score**: `94.1263%`(+7.3163%)
+  * **Mean Absolute Error**: `8.3891`(-1.6909) AQI points.
+* **Classification** `AQI_Category`
+  * **Accuracy Score**: `91.9408%`
+  * **Macro Average Recall**: `88%`(+12%)
+  * **Macro Average F1-Score**: `90%`(+14%)
+* **Insights**
+  * The Baseline model has a great `Recall` for the minority classes when compared to the baseline Decision Tree.
