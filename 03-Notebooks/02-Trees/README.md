@@ -34,6 +34,10 @@
   * **Macro Average Recall**: `74%`(-2%)
   * **Macro Average F1-Score**: `74%`(-2%)
 
+  **Conclusion:**
+  * Decision Tree stays balanced for the Regression part, but it memorizes the data for the Classification part.
+  * Even after selecting the best parameter settings using `GridSearchCV`, it results in overfitting. The best setting is still `None`(or maximum avaiable depth).
+
 ---
 
 ## Random Forest
@@ -63,3 +67,20 @@
   * Cured Accuracy Paradox(even achieved a slight better accuracy from the baseline model)
   * Increased `Recall` for all the classes.
   * Model knows what `Hazardous` class is.
+
+### Iteration 3(RF)
+
+* **Model**: Tuned Random Forest(using SMOTE)
+* **Regressor** `US_AQI`
+  * **R2 Score:** `93.8545%`(+7.0445%)
+  * **Mean Asbolute Error**: `7.8608`(-2.2192) AQI points
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score:** `90.8903%`(+6.4403%)
+  * **Macro Average Recall**: `90%`(+14%)
+  * **Macro Average F1-Score**: `88%`(+12%)
+* **Insights**:
+  * GridSearchCV chooses the best depth of the tree as `30` rather than `None`.
+  * Best Fold's Score:
+    * For `Regression`(Using GridSearchCV): `93.1824%`
+    * For `Classification`(Using RandomizedSearchCV): `96.9054%`
+  * For Classification, the model learns more about the minority classes and takes more risks in predicing them.(Increased Recall)
