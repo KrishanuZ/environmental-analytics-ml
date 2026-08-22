@@ -84,3 +84,20 @@
     * For `Regression`(Using GridSearchCV): `93.1824%`
     * For `Classification`(Using RandomizedSearchCV): `96.9054%`
   * For Classification, the model learns more about the minority classes and takes more risks in predicing them.(Increased Recall)
+
+---
+
+## XGBoost
+
+### Iteration 1(XGB)
+
+* **Model**: Baseline XGBoost.
+* **Regression**: `US_AQI`
+  * **R2 Score**: `94.1263%`(+7.3163%)
+  * **Mean Absolute Error**: `8.3891`(-1.6909) AQI points.
+* **Classification** `AQI_Category`
+  * **Accuracy Score**: `91.9408%`
+  * **Macro Average Recall**: `88%`(+12%)
+  * **Macro Average F1-Score**: `90%`(+14%)
+* **Insights**
+  * The Baseline model has a great `Recall` for the minority classes when compared to the baseline Decision Tree.
