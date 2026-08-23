@@ -112,3 +112,11 @@
 * **Insights**:
   * After using SMOTE, `Accuracy` has dropped slighty which signifies the model takes more risks on the minority classes.
   * The model doesn't just guesses the extreme minority class, but also targets the other minority classes.
+
+### Iteration 3(XGB)
+
+* **Model**: Tuned XGB Model(with SMOTE for `Classifier`)
+* **Regressor**: `US_AQI`
+  * **R2 Score**:  `95.3448%`(+8.5348)
+  * **Mean Asbolute Error**: `6.96`(-3.12) AQI points.
+  
