@@ -119,4 +119,8 @@
 * **Regressor**: `US_AQI`
   * **R2 Score**:  `95.3448%`(+8.5348)
   * **Mean Asbolute Error**: `6.96`(-3.12) AQI points.
-  
+* **Classifier**: `AQI_Category`
+  * **Accuracy Score**: `92.0785%`(+7.6265%)
+  * **Macro Average Recall**: `88%`(+12%)
+  * **Macro F1-Score**: `88%`(+12%)
+* **Insights**: The tuned XGBoostClassifier maintains the Macro Recall, proving it actively targets and identifies the delicate minority classes rather than defaulting to the majority class.
