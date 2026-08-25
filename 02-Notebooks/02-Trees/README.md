@@ -18,7 +18,7 @@
 
 * **Model**: Baseline Decision Tree(using SMOTE)
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `84.55%`(+0.1%)
+  * **Accuracy Score**: `84.5531%`(+0.1033%)
   * **Macro Avg Recall**: `82%`(`+6%)
   * **Macro Avg F1-Score**: `80%`(+4%)
 * **Insight**: The model stops guessing `Moderate` and takes risks on the Minority classes. (`Hazardous` has a recall of 100%)
