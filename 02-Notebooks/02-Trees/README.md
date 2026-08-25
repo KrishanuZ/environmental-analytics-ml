@@ -28,9 +28,9 @@
 * **Model**: Tuned Decision Tree
 * **Regression**: `US_AQI`
   * **R2 Score**: `88.2460%`(+1.436%)
-  * **Mean Absolute Error**: `10.7590`(+0.679) AQI points
+  * **Mean Absolute Error**: `10.7590`(+0.6789) AQI points
 * **Classification**: `AQI_Category`
-  * **Accuracy Score**: `82.7450%`(-1.705%)
+  * **Accuracy Score**: `82.7450%`(-1.7048%)
   * **Macro Average Recall**: `74%`(-2%)
   * **Macro Average F1-Score**: `74%`(-2%)
 
