@@ -1,5 +1,5 @@
 # Python environments
-venv/
+ml
 .env
 __pycache__/
 *.pyc
