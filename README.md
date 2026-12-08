@@ -1,6 +1,37 @@
-# Topic
+# Mumbai AQI Prediction
 
-## Multi-Stage Data Fusion Architecture for Urban Environmental Analytics: Integrating Spatio-Temporal Regression and Hazard Anomaly Classification
+Predicting Mumbai's `US_AQI` (regression) and `AQI_Category` (6-class classification) using tuned XGBoost models.
+
+* **Dashboard**: *In Progress*
+* **Older iterations**: See [docs/experiments.md](docs/experiments.md) for Decision Tree, Random Forest, and earlier XGBoost runs.
+
+---
+
+## Final Model (XGBoost)
+
+Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classifier's training set, and hyperparameters were tuned with 5-fold `RandomizedSearchCV` (`r2` for regression, `f1_macro` for classification).
+
+| Model | Target | Results |
+| :--- | :--- | :--- |
+| `XGBRegressor` | `US_AQI` | R²: `95.40%`, MAE: `7.10` AQI points, MSE: `145.53` |
+| `XGBClassifier` | `AQI_Category` | Accuracy: `92.42%`, Macro Recall: `91%`, Macro F1: `90%` |
+
+* Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.86` precision).
+* `427` out of `440` misclassifications are off by just one adjacent category.
+
+### Hyperparameters
+
+| Parameter | `XGBRegressor` | `XGBClassifier` |
+| :--- | :---: | :---: |
+| `n_estimators` | `200` | `200` |
+| `learning_rate` | `0.1` | `0.2` |
+| `max_depth` | `8` | `8` |
+| `min_child_weight` | `5` | `3` |
+| `subsample` | `0.9` | `1.0` |
+| `colsample_bytree` | `1.0` | `0.8` |
+| `gamma` | `0` | `0.1` |
+| `reg_alpha` | `0.1` | `0.1` |
+| `reg_lambda` | `0.1` | `1` |
 
 ---
 
@@ -11,27 +42,26 @@
 
 ---
 
-## Pre Processing
+## Preprocessing
 
-* **Localization**: The dataset has been locallized to `Mumbai` city only, with `29040` entries.
-* **NULL features**: `Temp_80m_C`, `Temp_120m_C`, `Temp_180m_C`, `Wind_Speed_80m_kmh`, `Wind_Speed_120m_kmh`, `UV_Index`, `NH3_ugm3`, `Inversion_Strength_C` have been dropped due to zero entries.
-* **Data Leak**: Dropped `US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25`, `EU_AQI_PM10` and `PM25_Category_India` to prevent data leakage.
-* **Zero Variance Columns**: Dropped `City`, `State` and `Temp_Inversion` to remove dummy features.
-* **Subset Drop**: Dropped the `5` rows where `US_AQI` and `AQI_Category` had NULL entries.
-* **Feature Engineering** :
-  * **Datetime**: Dropped as its consituents were present as separate features.
-  * **One Hot Encoding**: Done for categorial columns(`Season`, `Time_of_Day`, `Humidity_Category`, `Wind_Category`)
-  * **Day_Name**: Dropped instead of One Hot Encoding, in order not to generate extra columns.
+* **Localization**: Filtered to `Mumbai` (`29,040` rows).
+* **Null columns**: Dropped `Temp_80m_C`, `Temp_120m_C`, `Temp_180m_C`, `Wind_Speed_80m_kmh`, `Wind_Speed_120m_kmh`, `UV_Index`, `NH3_ugm3`, and `Inversion_Strength_C` (all empty).
+* **Data leakage**: Dropped `US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25`, `EU_AQI_PM10`, and `PM25_Category_India`.
+* **Zero variance**: Dropped `City`, `State`, and `Temp_Inversion`.
+* **Missing targets**: Dropped `5` rows where `US_AQI` and `AQI_Category` were null (`29,035` rows left).
+* **Feature engineering**:
+  * Dropped `Datetime` since its parts were already separate columns.
+  * One-hot encoded `Season`, `Time_of_Day`, `Humidity_Category`, and `Wind_Category`.
+  * Dropped `Day_Name` instead of one-hot encoding to avoid extra columns.
 
 ---
 
-## Training the Model
+## Setup
 
-* **Target Features**: `US_AQI`, `AQI_Category`
-
-### **Pipeline 1:**
-
-* **Models used**: Decision Tree -> RandomForest -> XGBoost
-* **Evaluation Strategy**:
-  * **Regression** (`US_AQI`): R-Squared (R2) and Mean Absolute Error (MAE).
-  * **Classification** (`AQI_Category`): Recall-focused evaluation handling extreme class imbalance via SMOTE.
+```bash
+git clone [https://github.com/KrishanuZ/environmental-analytics-ml.git](https://github.com/KrishanuZ/environmental-analytics-ml.git)
+cd environmental-analytics-ml
+python -m venv ml
+ml\Scripts\activate
+pip install -r requirements.txt
+```
