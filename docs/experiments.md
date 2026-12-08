@@ -124,3 +124,23 @@
   * **Macro Average Recall**: `88%`(+12%)
   * **Macro F1-Score**: `88%`(+12%)
 * **Insights**: The tuned XGBoostClassifier maintains the Macro Recall, proving it actively targets and identifies the delicate minority classes rather than defaulting to the majority class.
+
+### Iteration 4(XGB)
+
+* **Model**: Final Tuned XGB Model (native XGBoost search space + `f1_macro` optimization & SMOTE for `Classifier`)
+* **Regressor**: `US_AQI`
+  * **Best CV Fold Score**: `94.8158%`
+  * **R2 Score**: `95.3976%` (+8.5876%)
+  * **Mean Absolute Error**: `7.0952` (-2.9848) AQI points.
+  * **Mean Squared Error**: `145.5330`
+  * **Best Parameters**: `n_estimators=200`, `learning_rate=0.1`, `max_depth=8`, `min_child_weight=5`, `subsample=0.9`, `colsample_bytree=1.0`, `gamma=0`, `reg_alpha=0.1`, `reg_lambda=0.1`
+* **Classifier**: `AQI_Category`
+  * **Best CV Fold Score**: `97.7205%`
+  * **Accuracy Score**: `92.4229%` (+7.9729%)
+  * **Macro Average Recall**: `91%` (+15%)
+  * **Macro F1-Score**: `90%` (+14%)
+  * **Best Parameters**: `n_estimators=200`, `learning_rate=0.2`, `max_depth=8`, `min_child_weight=3`, `subsample=1.0`, `colsample_bytree=0.8`, `gamma=0.1`, `reg_alpha=0.1`, `reg_lambda=1`
+* **Insights**:
+  * Switching to native XGBoost regularization/sampling parameters and optimizing directly for `f1_macro` finally broke the `88%` Macro Recall plateau—reaching `91%` Macro Recall, `90%` Macro F1, and `92.4229%` Accuracy while catching all `6/6` `Hazardous` test cases (`1.00` Recall, `0.86` Precision).
+  * Confusion matrix analysis shows `427` of the `440` misclassifications (`97.0%`) fall strictly into adjacent AQI tiers, with only `13` out of `5,807` test predictions off by two categories and zero severe multi-tier misses.
+  * The regressor achieved the highest $R^2$ (`95.3976%`) across all iterations with a slight MAE trade-off (`7.0952` vs `6.96` in Iteration 3).
