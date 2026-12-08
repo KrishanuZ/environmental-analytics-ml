@@ -1,0 +1,157 @@
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+from imblearn.over_sampling import SMOTE
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    f1_score,
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
+    recall_score,
+)
+from sklearn.model_selection import train_test_split
+from xgboost import XGBClassifier, XGBRegressor
+
+DATA_PATH = Path("01-Dataset/03-processed/02-mumbai-processed.csv")
+MODELS_DIR = Path("models")
+MODELS_DIR.mkdir(exist_ok=True)
+
+AQI_MAP = {
+    "Good": 0,
+    "Moderate": 1,
+    "Unhealthy_Sensitive": 2,
+    "Unhealthy": 3,
+    "Very_Unhealthy": 4,
+    "Hazardous": 5,
+}
+OHE_PREFIXES = ("Season_", "Time_of_Day_", "Humidity_Category_", "Wind_Category_")
+
+
+def main() -> None:
+    df = pd.read_csv(DATA_PATH)
+    X = df.drop(columns=["US_AQI", "AQI_Category"]).copy()
+
+    # Convert any boolean one-hot columns to int for consistent stats & inference
+    bool_cols = X.select_dtypes(include="bool").columns
+    if len(bool_cols) > 0:
+        X[bool_cols] = X[bool_cols].astype(int)
+
+    y_reg = df["US_AQI"]
+    y_clf = df["AQI_Category"].map(AQI_MAP)
+    if y_clf.isna().any():
+        raise ValueError("Unmapped labels found in AQI_Category.")
+
+    # --- 1. Regressor (No SMOTE) ---
+    X_train_reg, X_test_reg, y_train_reg, y_test_reg = train_test_split(
+        X, y_reg, test_size=0.2, random_state=42
+    )
+    reg_model = XGBRegressor(
+        n_estimators=200,
+        learning_rate=0.1,
+        max_depth=8,
+        min_child_weight=5,
+        subsample=0.9,
+        colsample_bytree=1.0,
+        gamma=0,
+        reg_alpha=0.1,
+        reg_lambda=0.1,
+        random_state=42,
+    )
+    reg_model.fit(X_train_reg, y_train_reg)
+    y_pred_reg = reg_model.predict(X_test_reg)
+
+    # --- 2. Classifier (SMOTE on training split only) ---
+    X_train_clf, X_test_clf, y_train_clf, y_test_clf = train_test_split(
+        X, y_clf, test_size=0.2, random_state=42, stratify=y_clf
+    )
+    smote = SMOTE(random_state=42)
+    X_train_smote, y_train_smote = smote.fit_resample(X_train_clf, y_train_clf)
+
+    clf_model = XGBClassifier(
+        n_estimators=200,
+        learning_rate=0.2,
+        max_depth=8,
+        min_child_weight=3,
+        subsample=1.0,
+        colsample_bytree=0.8,
+        gamma=0.1,
+        reg_alpha=0.1,
+        reg_lambda=1,
+        random_state=42,
+    )
+    clf_model.fit(X_train_smote, y_train_smote)
+    y_pred_clf = clf_model.predict(X_test_clf)
+
+    # --- 3. Build UI metadata (OHE groups, numeric bounds, test presets) ---
+    ohe_groups = {}
+    ohe_cols_used = set()
+    for prefix in OHE_PREFIXES:
+        cols = [c for c in X.columns if c.startswith(prefix)]
+        if cols:
+            has_baseline = bool((X[cols].sum(axis=1) == 0).any())
+            ohe_groups[prefix.rstrip("_")] = {
+                "prefix": prefix,
+                "cols": cols,
+                "has_baseline": has_baseline,
+            }
+            ohe_cols_used.update(cols)
+
+    numeric_stats = {}
+    for col in X.columns:
+        if col in ohe_cols_used:
+            continue
+        s = X[col]
+        is_int = bool(pd.api.types.is_integer_dtype(s))
+        numeric_stats[col] = {
+            "min": float(s.min()),
+            "max": float(s.max()),
+            "median": float(s.median()),
+            "is_int": is_int,
+        }
+
+    # Pick realistic sample rows from the untouched test set for quick demos
+    presets = {"Dataset Median": X.median(numeric_only=True).to_dict()}
+    for label in ["Good", "Moderate", "Unhealthy", "Hazardous"]:
+        matches = X_test_clf[y_test_clf == AQI_MAP[label]]
+        if not matches.empty:
+            presets[f"Sample: {label}"] = matches.iloc[0].to_dict()
+
+    metrics = {
+        "r2": float(r2_score(y_test_reg, y_pred_reg)),
+        "mae": float(mean_absolute_error(y_test_reg, y_pred_reg)),
+        "mse": float(mean_squared_error(y_test_reg, y_pred_reg)),
+        "accuracy": float(accuracy_score(y_test_clf, y_pred_clf)),
+        "macro_recall": float(recall_score(y_test_clf, y_pred_clf, average="macro")),
+        "macro_f1": float(f1_score(y_test_clf, y_pred_clf, average="macro")),
+        "cm": confusion_matrix(y_test_clf, y_pred_clf),
+        "test_size": int(len(y_test_clf)),
+    }
+
+    metadata = {
+        "feature_cols": X.columns.tolist(),
+        "aqi_map": AQI_MAP,
+        "inv_aqi_map": {v: k for k, v in AQI_MAP.items()},
+        "ohe_groups": ohe_groups,
+        "numeric_stats": numeric_stats,
+        "presets": presets,
+        "metrics": metrics,
+        "reg_importance": dict(zip(X.columns, reg_model.feature_importances_.tolist())),
+        "clf_importance": dict(zip(X.columns, clf_model.feature_importances_.tolist())),
+    }
+
+    joblib.dump(reg_model, MODELS_DIR / "xgb_regressor.joblib")
+    joblib.dump(clf_model, MODELS_DIR / "xgb_classifier.joblib")
+    joblib.dump(metadata, MODELS_DIR / "metadata.joblib")
+
+    print(
+        f"Saved models to {MODELS_DIR}/ | "
+        f"Reg R2: {metrics['r2']*100:.2f}%, MAE: {metrics['mae']:.2f} | "
+        f"Clf Acc: {metrics['accuracy']*100:.2f}%, Macro Recall: {metrics['macro_recall']*100:.2f}%"
+    )
+
+
+if __name__ == "__main__":
+    main()
