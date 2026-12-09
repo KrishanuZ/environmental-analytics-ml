@@ -31,7 +31,7 @@ Models were benchmarked across 10 runs—starting with a single Decision Tree, m
 * **Random Forest:** Bagging cut variance sharply (`+5.75%` R², `-2.57` MAE) and handled SMOTE much better (`+10%` Macro F1), though tuning barely moved past the default forest.
 * **XGBoost:** Cleared both models on R², accuracy, and minority-class recall—catching all `6/6` `Hazardous` test cases while pushing Macro Recall to `87%`.
 
-Visual charts are in [**docs/02-model-progression.md**](docs/02-model-progression.md), and full iteration logs are in [**docs/01-experiments.md**](docs/01-experiments.md).
+Visual charts are in [**docs/02-model-progression.md**](docs/02-model-progression.md), and full iteration logs are in [**docs/01-experiments.md**](docs/01-experiments.md), explaining the making and breaking of the models.
 
 ---
 
@@ -47,7 +47,7 @@ Evaluated on an 80/20 train-test split (`5,807` test rows). SMOTE was used only 
 * Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.75` precision).
 * Reached `0.77` recall and `0.93` precision on the `Good` minority class (`65` samples).
 
-> [**!IMPORTANT**]
+> [!IMPORTANT]
 > **Why this model over Iteration 3 (`90.06%` accuracy)?**
 >
 > Iteration 3(XGBoost) [Iteration 9] scored slightly higher on raw accuracy (`90.06%` vs `89.70%`) and regression (`93.69%` R² / `8.39` MAE), but Iteration 4 was chosen for deployment for three reasons:
