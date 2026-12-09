@@ -6,13 +6,13 @@
 
 * **Model**: Baseline Decision Tree.
 * **Regression**: `US_AQI`
-  * **R2 Score**: `86.81%`
-  * **Mean Absolute Error**: `10.08` AQI points
+  * **R2 Score**: `83.86%`
+  * **Mean Absolute Error**: `10.24` AQI points
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `84.45%`
-  * **Macro Avg Recall**: `76%`
-  * **Macro Avg F1-Score**: `76%`
-* **Insight**: The model slaps `Moderate` during prediction.
+  * **Accuracy Score**: `85.41%`
+  * **Macro Avg Recall**: `83%`
+  * **Macro Avg F1-Score**: `82%`
+* **Insight**: Nails `Moderate` and catches all `Hazardous` cases (`100%` recall), but still gets tripped up around `Unhealthy_Sensitive` and `Very_Unhealthy`.
 
 ### Iteration 2(DT)
 
