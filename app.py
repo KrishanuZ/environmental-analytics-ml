@@ -243,7 +243,7 @@ with tab_charts:
     chart_sets = {
         "Classification (Accuracy / Recall / F1)": (
             "01-Model-Comparison(CLF)-Bar.png",
-            "01-Model-Comparison(CLF)-Line.png",
+            "02-Model-Comparison(CLF)-Line.png",
         ),
         "Regression (R² Score)": (
             "03-Model-Comparison(Reg)-Bar.png",
