@@ -104,14 +104,14 @@
 
 ### Iteration 2(XGB)
 
-* **Model**: Baseline XGB(with SMOTE).
+* **Model**: Baseline XGB (with SMOTE).
 * **Classification**: `AQI_Category`
-  * **Accuracy Score**: `90.8731%`(+6.4231%)
-  * **Macro Average Recall**: `87%`(+11%)
-  * **Macro Average F1-Score**: `86%`(+10%)
+  * **Accuracy Score**: `87.57%` (`+2.16%`)
+  * **Macro Average Recall**: `86%` (`+3%`)
+  * **Macro Average F1-Score**: `84%` (`+2%`)
 * **Insights**:
-  * After using SMOTE, `Accuracy` has dropped slighty which signifies the model takes more risks on the minority classes.
-  * The model doesn't just guesses the extreme minority class, but also targets the other minority classes.
+  * After using SMOTE, `Accuracy` dropped (`89.70%` to `87.57%`) as the model takes more risks on the minority classes—pulling macro F1 down slightly too (`87%` to `84%`).
+  * It doesn't just catch the extreme minority class (`Hazardous` holds `100%` recall), it also pushes `Good` recall up from `78%` to `82%` (`98%` precision).
 
 ### Iteration 3(XGB)
 
