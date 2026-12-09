@@ -93,14 +93,14 @@
 
 * **Model**: Baseline XGBoost.
 * **Regression**: `US_AQI`
-  * **R2 Score**: `94.1263%`(+7.3163%)
-  * **Mean Absolute Error**: `8.3891`(-1.6909) AQI points.
-* **Classification** `AQI_Category`
-  * **Accuracy Score**: `91.9408%`
-  * **Macro Average Recall**: `88%`(+12%)
-  * **Macro Average F1-Score**: `90%`(+14%)
-* **Insights**
-  * The Baseline model has a great `Recall` for the minority classes when compared to the baseline Decision Tree.
+  * **R2 Score**: `91.18%` (`+7.32%`)
+  * **Mean Absolute Error**: `10.74` (`+0.50`) AQI points.
+* **Classification**: `AQI_Category`
+  * **Accuracy Score**: `89.70%` (`+4.29%`)
+  * **Macro Average Recall**: `86%` (`+3%`)
+  * **Macro Average F1-Score**: `87%` (`+5%`)
+* **Insights**:
+  * The baseline model has great `Recall` for the minority classes `Hazardous` (`6/6`) and `78%` recall (`100%` precision) on `Good`.
 
 ### Iteration 2(XGB)
 
