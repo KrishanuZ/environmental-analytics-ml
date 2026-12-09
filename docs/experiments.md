@@ -59,15 +59,15 @@
 
 ### Iteration 2(RF)
 
-* **Model**: Baseline Random Forest(using SMOTE)
+* **Model**: Baseline Random Forest (using SMOTE)
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `91.6652%`(+7.2152%)
-  * **Macro Average Recall**: `90%`(+14%)
-  * **Macro Average F1-Score**: `91%`(+15%)
+  * **Accuracy Score**: `87.88%` (`+2.47%`)
+  * **Macro Average Recall**: `84%` (`+1%`)
+  * **Macro Average F1-Score**: `83%` (`+1%`)
 * **Insights**:
-  * Cured Accuracy Paradox(even achieved a slight better accuracy from the baseline model)
-  * Increased `Recall` for all the classes.
-  * Model knows what `Hazardous` class is.
+  * Cured Accuracy Paradox (slight accuracy dip from the baseline RF, `88.17%` to `87.88%`, for a big jump in macro recall from `73%` to `84%`).
+  * Increased `Recall` for all the minority classes (`Good` jumped from `42%` to `70%`).
+  * Model now knows what `Hazardous` class is (`100%` recall).
 
 ### Iteration 3(RF)
 
