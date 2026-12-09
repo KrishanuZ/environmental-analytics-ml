@@ -16,12 +16,12 @@
 
 ### Iteration 2(DT)
 
-* **Model**: Baseline Decision Tree(using SMOTE)
+* **Model**: Baseline Decision Tree (using SMOTE).
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `84.55%`(+0.1%)
-  * **Macro Avg Recall**: `82%`(`+6%)
-  * **Macro Avg F1-Score**: `80%`(+4%)
-* **Insight**: The model stops guessing `Moderate` and takes risks on the Minority classes. (`Hazardous` has a recall of 100%)
+  * **Accuracy Score**: `81.68%` (`-3.73%`)
+  * **Macro Avg Recall**: `78%` (`-5%`)
+  * **Macro Avg F1-Score**: `70%` (`-12%`)
+* **Insight**: SMOTE backfires here. It still catches all `Hazardous` cases (`100%` recall), but oversampling triggers too many false alarms on `Good` and `Hazardous`—dragging accuracy and macro F1 down.
 
 ### Iteration 3(DT)
 
