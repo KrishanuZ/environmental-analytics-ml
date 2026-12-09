@@ -54,8 +54,8 @@ k2.metric("Regressor MAE", f"{metrics['mae']:.2f} pts")
 k3.metric("Classifier Accuracy", f"{metrics['accuracy'] * 100:.2f}%")
 k4.metric("Macro Recall / F1", f"{metrics['macro_recall'] * 100:.1f}% / {metrics['macro_f1'] * 100:.1f}%")
 
-tab_predict, tab_eval, tab_about = st.tabs(
-    ["Live Predictor", "Model Benchmarks", "Pipeline & Params"]
+tab_predict, tab_eval, tab_about, tab_charts = st.tabs(
+    ["Live Predictor", "Model Benchmarks", "Pipeline & Params", "Iteration Charts"]
 )
 
 # ==================== TAB 1: LIVE PREDICTOR ====================
@@ -233,3 +233,46 @@ with tab_about:
         * **Class Imbalance**: SMOTE applied strictly to the classifier's training split; regression trained directly on raw `US_AQI`.
         """
     )
+    
+# ==================== TAB 4: ITERATION CHARTS ====================
+
+with tab_charts:
+    st.divider()
+    st.subheader("Iteration Benchmarks (Decision Tree → Random Forest → XGBoost)")
+
+    chart_sets = {
+        "Classification (Accuracy / Recall / F1)": (
+            "01-Model-Comparison(CLF)-Bar.png",
+            "01-Model-Comparison(CLF)-Line.png",
+        ),
+        "Regression (R² Score)": (
+            "03-Model-Comparison(Reg)-Bar.png",
+            "04-Model-Comparison(Reg)-Line.png",
+        ),
+        "Regression (MAE)": (
+            "05-Model-Comparison(MAE)-Bar.png",
+            "06-Model-Comparison(MAE)-Line.png",
+        ),
+    }
+
+    selected_set = st.radio(
+        "Select comparison group",
+        options=list(chart_sets.keys()),
+        horizontal=True,
+    )
+    bar_file, line_file = chart_sets[selected_set]
+
+    col_bar, col_line = st.columns(2)
+    with col_bar:
+        bar_path = IMAGES_DIR / bar_file
+        if bar_path.exists():
+            st.image(bar_path, caption="Bar Comparison", width="stretch")
+        else:
+            st.warning(f"Missing image: {bar_file}")
+
+    with col_line:
+        line_path = IMAGES_DIR / line_file
+        if line_path.exists():
+            st.image(line_path, caption="Progression Trend", width="stretch")
+        else:
+            st.warning(f"Missing image: {line_file}")
