@@ -73,7 +73,7 @@ Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classif
 ## Setup
 
 ```bash
-git clone [https://github.com/KrishanuZ/environmental-analytics-ml.git](https://github.com/KrishanuZ/environmental-analytics-ml.git)
+git clone https://github.com/KrishanuZ/environmental-analytics-ml.git
 cd environmental-analytics-ml
 python -m venv ml
 ml\Scripts\activate
