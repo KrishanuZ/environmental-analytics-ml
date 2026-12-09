@@ -115,15 +115,15 @@
 
 ### Iteration 3(XGB)
 
-* **Model**: Tuned XGB Model(with SMOTE for `Classifier`)
+* **Model**: Tuned XGB Model (with SMOTE for `Classifier`)
 * **Regressor**: `US_AQI`
-  * **R2 Score**:  `95.3448%`(+8.5348)
-  * **Mean Asbolute Error**: `6.96`(-3.12) AQI points.
+  * **R2 Score**: `93.69%` (`+9.83%`)
+  * **Mean Absolute Error**: `8.39` (`-1.85`) AQI points.
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `92.0785%`(+7.6265%)
-  * **Macro Average Recall**: `88%`(+12%)
-  * **Macro F1-Score**: `88%`(+12%)
-* **Insights**: The tuned XGBoostClassifier maintains the Macro Recall, proving it actively targets and identifies the delicate minority classes rather than defaulting to the majority class.
+  * **Accuracy Score**: `90.06%` (`+4.65%`)
+  * **Macro Average Recall**: `87%` (`+4%`)
+  * **Macro Average F1-Score**: `85%` (`+3%`)
+* **Insights**: The tuned XGBoostClassifier boosts the Macro Recall up to `87%` (while crossing `90%` accuracy), proving it targets and identifies the delicate minority classes rather than defaulting to the majority class.
 
 ### Iteration 4(XGB)
 
