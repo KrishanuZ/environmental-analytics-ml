@@ -25,19 +25,19 @@
 
 ### Iteration 3(DT)
 
-* **Model**: Tuned Decision Tree (GridSearchCV + SMOTE on Classifier).
+* **Model**: Tuned Decision Tree (`GridSearchCV` on Regressor, `RandomizedSearchCV` + SMOTE Pipeline on Classifier).
 * **Regression**: `US_AQI`
   * **R2 Score**: `86.36%` (`+2.50%`)
   * **Mean Absolute Error**: `11.11` (`+0.87`) AQI points
 * **Classification**: `AQI_Category`
-  * **Accuracy Score**: `83.38%` (`-2.03%`)
+  * **Accuracy Score**: `83.26%` (`-2.15%`)
   * **Macro Average Recall**: `76%` (`-7%`)
   * **Macro Average F1-Score**: `72%` (`-10%`)
 
 **Conclusion:**
 
-* For Regression, tuning bumps `R2` up(`+2.50%`), but at a trade of `MAE` (`+0.87` AQI points).
-* For Classification, tuning cleans up some of the mess from Iteration 2's raw SMOTE run (`83.38%` vs `81.68%`), yet it still trails the plain Iteration 1 baseline (`85.41%` accuracy, `82%` macro F1) and misses `2/6` `Hazardous` cases (`67%` recall).
+* For Regression, tuning bumps `R2` up (`+2.50%`), but at a trade of `MAE` (`+0.87` AQI points).
+* For Classification, tuning cleans up some of the mess from Iteration 2's raw SMOTE run (`83.26%` vs `81.68%`), yet it still trails the plain Iteration 1 baseline (`85.41%` accuracy, `82%` macro F1) and misses `2/6` `Hazardous` cases (`67%` recall).
 
 ---
 
