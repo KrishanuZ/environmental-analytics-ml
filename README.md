@@ -102,6 +102,6 @@ Evaluated on an 80/20 train-test split (`5,807` test rows). SMOTE was used only 
 git clone https://github.com/KrishanuZ/environmental-analytics-ml.git
 cd environmental-analytics-ml
 python -m venv ml
-ml\Scripts\activate
+.\ml\Scripts\activate
 pip install -r requirements.txt
 ```
