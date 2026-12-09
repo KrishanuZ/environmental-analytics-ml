@@ -19,7 +19,7 @@ This dataset supports two distinct problems, organized as a multi-stage pipeline
 
 ## Model Progression
 
-Models were benchmarked across 10 runs—starting with a single Decision Tree, moving to Random Forest, and finishing with XGBoost—with SMOTE added to the classifier branch to handle rare `Good` and `Hazardous` classes.
+Models were benchmarked across 9 runs—starting with a single Decision Tree, moving to Random Forest, and the last(10th iteration)finishing with XGBoost—with SMOTE added to the classifier branch to handle rare `Good` and `Hazardous` classes.
 
 | Model (Tuned) | R² | MAE | Accuracy | Macro Recall | Macro F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
