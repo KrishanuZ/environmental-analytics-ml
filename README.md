@@ -1,9 +1,20 @@
-# Mumbai AQI Prediction
+# Mumbai AQI Analytics
 
-Predicting Mumbai's `US_AQI` (regression) and `AQI_Category` (6-class classification) using tuned XGBoost models.
+End-to-end air quality modeling for Mumbai built on 29,040 hourly atmospheric records (2022–2025).
 
-* **Dashboard**: *In Progress*
-* **Older iterations**: See [docs/experiments.md](docs/experiments.md) for Decision Tree, Random Forest, and earlier XGBoost runs.
+## Project Scope
+
+This dataset supports two distinct problems, organized as a multi-stage pipeline on the same base data:
+
+| Stage | Problem | Inputs | Target | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **v1.0 (Tabular ML)** | **Sensor-Free AQI Estimation** | Meteorology, satellite `AOD`, and calendar/seasonal signals *(ground pollutants excluded to prevent EPA formula leakage)* | Current `US_AQI` (regression) & 6-class `AQI_Category` (classification) | **Active** |
+| **v2.0+ (DL & Time Series)** | **Multi-Horizon AQI Forecasting** | Chronological windows of historical weather + raw pollutants (`PM2.5`, `PM10`, gases) | Future `US_AQI` (6–24h ahead) | Planned |
+
+> **Current Focus:** Building and deploying **v1.0 (Sensor-Free AQI Estimation)** with tuned XGBoost models and an interactive Streamlit dashboard.
+
+* **Dashboard:** *In Progress*
+* **Experiment Log:** See [**Experiments**](docs/experiments.md) for Decision Tree, Random Forest, and earlier XGBoost runs.
 
 ---
 
