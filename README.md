@@ -30,7 +30,7 @@ Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classif
 * Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.75` precision).
 * Reached `0.77` recall and `0.93` precision on the `Good` minority class (`65` samples).
 
-![**Confusion-Matrix**](images/07-Final-Confusion-Matrix.png)
+![Confusion Matrix](images/07-Final-Confusion-Matrix.png)
 
 ### Hyperparameters
 
