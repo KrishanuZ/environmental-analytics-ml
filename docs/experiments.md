@@ -71,20 +71,19 @@
 
 ### Iteration 3(RF)
 
-* **Model**: Tuned Random Forest(using SMOTE)
-* **Regressor** `US_AQI`
-  * **R2 Score:** `93.8545%`(+7.0445%)
-  * **Mean Asbolute Error**: `7.8608`(-2.2192) AQI points
+* **Model**: Tuned Random Forest (using SMOTE)
+* **Regressor**: `US_AQI`
+  * **R2 Score**: `92.11%` (`+8.25%`)
+  * **Mean Absolute Error**: `8.54` (`-1.70`) AQI points
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score:** `90.8903%`(+6.4403%)
-  * **Macro Average Recall**: `90%`(+14%)
-  * **Macro Average F1-Score**: `88%`(+12%)
+  * **Accuracy Score**: `87.74%` (`+2.33%`)
+  * **Macro Average Recall**: `82%` (`-1%`)
+  * **Macro Average F1-Score**: `82%` (`0%`)
 * **Insights**:
-  * GridSearchCV chooses the best depth of the tree as `30` rather than `None`.
   * Best Fold's Score:
-    * For `Regression`(Using GridSearchCV): `93.1824%`
-    * For `Classification`(Using RandomizedSearchCV): `96.9054%`
-  * For Classification, the model learns more about the minority classes and takes more risks in predicing them.(Increased Recall)
+    * For `Regression` (Using RandomizedSearchCV): `91.1626%`
+    * For `Classification` (Using RandomizedSearchCV): `94.9481%`
+  * For Classification, the model learns more about the minority classes and takes more risks in predicting them compared to baseline RF (`Good` recall jumps from `42%` to `72%`, and `Hazardous` hits `83%` on `5/6` cases).
 
 ---
 
