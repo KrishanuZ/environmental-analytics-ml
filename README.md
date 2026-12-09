@@ -37,7 +37,7 @@ Full metrics, baselines, and hyperparameter logs across all iterations are in [*
 
 ## Final Model (XGBoost)
 
-Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classifier's training set, and hyperparameters were tuned with 5-fold `RandomizedSearchCV` (`r2` for regression, `f1_macro` for classification).
+Evaluated on an 80/20 train-test split (`5,807` test rows). SMOTE was used only on the classifier's training set, and hyperparameters were tuned with 5-fold `RandomizedSearchCV` (`r2` for regression, `f1_macro` for classification).
 
 | Model | Target | Results |
 | :--- | :--- | :--- |
@@ -46,6 +46,15 @@ Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classif
 
 * Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.75` precision).
 * Reached `0.77` recall and `0.93` precision on the `Good` minority class (`65` samples).
+
+> [**!IMPORTANT**]
+> **Why this model over Iteration 3 (`90.06%` accuracy)?**
+>
+> Iteration 3(XGBoost) [Iteration 9] scored slightly higher on raw accuracy (`90.06%` vs `89.70%`) and regression (`93.69%` R² / `8.39` MAE), but Iteration 4 was chosen for deployment for three reasons:
+>
+> * **Better minority & boundary recall:** Optimizing directly for `f1_macro` pushed recall up on `Good` (`0.77` vs `0.75`) and `Unhealthy_Sensitive` (`0.80` vs `0.79`) while keeping `100%` recall on `Hazardous` (`6/6`).
+> * **Explicit regularization:** Iteration 4 tunes L1/L2 penalties (`reg_alpha`, `reg_lambda`), split pruning (`gamma`), and feature/row subsampling (`colsample_bytree`, `subsample`), which generally generalizes better to unseen weather inputs than an unregularized grid.
+> * **Tiny trade-off:** Giving up `0.36%` accuracy (`21` rows out of `5,807`) is worth prioritizing recall on an imbalanced AQI dataset.
 
 ![Confusion Matrix](images/07-Final-Confusion-Matrix.png)
 
