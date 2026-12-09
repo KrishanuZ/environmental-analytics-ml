@@ -12,6 +12,7 @@ st.set_page_config(
 )
 
 MODELS_DIR = Path(__file__).parent / "models"
+IMAGES_DIR = Path(__file__).parent / "images"
 
 CATEGORY_STYLE = {
     "Good": ("#2E7D32", "Air quality is satisfactory with minimal health risk."),
