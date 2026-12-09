@@ -9,7 +9,7 @@ This dataset supports two distinct problems, organized as a multi-stage pipeline
 | Stage | Problem | Inputs | Target | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **v1.0 (Tabular ML)** | **Sensor-Free AQI Estimation** | Meteorology, satellite `AOD`, and calendar/seasonal signals *(ground pollutants excluded to prevent EPA formula leakage)* | Current `US_AQI` (regression) & 6-class `AQI_Category` (classification) | **Active** |
-| **v2.0+ (DL & Time Series)** | **Multi-Horizon AQI Forecasting** | Chronological windows of historical weather + raw pollutants (`PM2.5`, `PM10`, gases) | Future `US_AQI` (6–24h ahead) | Planned |
+| **v2.0+** | **Multi-Horizon AQI Forecasting** | Chronological windows of historical weather + raw pollutants (`PM2.5`, `PM10`, gases) | Future `US_AQI` (6–24h ahead) | Planned |
 
 > **Current Focus:** Building and deploying **v1.0 (Sensor-Free AQI Estimation)** with tuned XGBoost models and an interactive Streamlit dashboard.
 
@@ -24,11 +24,11 @@ Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classif
 
 | Model | Target | Results |
 | :--- | :--- | :--- |
-| `XGBRegressor` | `US_AQI` | R²: `95.40%`, MAE: `7.10` AQI points, MSE: `145.53` |
-| `XGBClassifier` | `AQI_Category` | Accuracy: `92.42%`, Macro Recall: `91%`, Macro F1: `90%` |
+| `XGBRegressor` | `US_AQI` | R²: `93.54%`, MAE: `8.66` AQI points, MSE: `204.24` |
+| `XGBClassifier` | `AQI_Category` | Accuracy: `89.70%`, Macro Recall: `87%`, Macro F1: `85%` |
 
-* Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.86` precision).
-* `427` out of `440` misclassifications are off by just one adjacent category.
+* Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.75` precision).
+* Reached `0.77` recall and `0.93` precision on the `Good` minority class (`65` samples).
 
 ### Hyperparameters
 
