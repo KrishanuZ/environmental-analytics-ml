@@ -47,15 +47,15 @@
 
 * **Model**: Baseline Random Forest.
 * **Regression**: `US_AQI`
-  * **R2 Score**: `94.0379%`(+7.23%)
-  * **Mean Absolute Error**: `7.7677`(-2.403) AQI points.
+  * **R2 Score**: `92.26%` (`+8.40%`)
+  * **Mean Absolute Error**: `8.45` (`-1.79`) AQI points
 * **Classification**: `AQI_Category`
-  * **Accuracy**: `91.1831%`(+6.7331%)
-  * **Macro Average Recall**: `82%`(+6%)
-  * **Macro Average F1-Score**: `85%`(+9%)
+  * **Accuracy**: `88.17%` (`+2.76%`)
+  * **Macro Average Recall**: `73%` (`-10%`)
+  * **Macro Average F1-Score**: `77%` (`-5%`)
 * **Insight**:
   * The model slaps `Moderate` because the trees grow infinitely in depth.
-  * **Anomaly**: `Hazardous` class has a better recall than `Good`, even with a drastically lower support count.
+  * **Anomaly**: `Hazardous` class has a better recall than `Good`, even with a drastically lower support count (`6` vs `65`).
 
 ### Iteration 2(RF)
 
