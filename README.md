@@ -31,7 +31,7 @@ Models were benchmarked across 10 runs—starting with a single Decision Tree, m
 * **Random Forest:** Bagging cut variance sharply (`+5.75%` R², `-2.57` MAE) and handled SMOTE much better (`+10%` Macro F1), though tuning barely moved past the default forest.
 * **XGBoost:** Cleared both models on R², accuracy, and minority-class recall—catching all `6/6` `Hazardous` test cases while pushing Macro Recall to `87%`.
 
-Full metrics, baselines, and hyperparameter logs across all iterations are in [**01-docs/experiments.md**](01-docs/experiments.md).
+Visual charts are in [**docs/02-model-progression.md**](docs/02-model-progression.md), and full iteration logs are in [**docs/01-experiments.md**](docs/01-experiments.md).
 
 ---
 
