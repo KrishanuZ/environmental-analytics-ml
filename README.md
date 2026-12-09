@@ -14,7 +14,24 @@ This dataset supports two distinct problems, organized as a multi-stage pipeline
 > **Current Focus:** Building and deploying **v1.0 (Sensor-Free AQI Estimation)** with tuned XGBoost models and an interactive Streamlit dashboard.
 
 * **Dashboard:** *In Progress*
-* **Experiment Log:** See [**Experiments**](docs/experiments.md) for Decision Tree, Random Forest, and earlier XGBoost runs.
+
+---
+
+## Model Progression
+
+Models were benchmarked across 10 runs—starting with a single Decision Tree, moving to Random Forest, and finishing with XGBoost—with SMOTE added to the classifier branch to handle rare `Good` and `Hazardous` classes.
+
+| Model (Tuned) | R² | MAE | Accuracy | Macro Recall | Macro F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Decision Tree** | `86.36%` | `11.11` | `83.38%` | `76%` | `72%` |
+| **Random Forest** *(+ SMOTE)* | `92.11%` | `8.54` | `87.74%` | `82%` | `82%` |
+| **XGBoost (Final)** *(+ SMOTE)* | `93.54%` | `8.66` | `89.70%` | `87%` | `85%` |
+
+* **Decision Tree:** Useful baseline, but single trees overfit synthetic SMOTE samples and dropped to `72%` Macro F1 after tuning.
+* **Random Forest:** Bagging cut variance sharply (`+5.75%` R², `-2.57` MAE) and handled SMOTE much better (`+10%` Macro F1), though tuning barely moved past the default forest.
+* **XGBoost:** Cleared both models on R², accuracy, and minority-class recall—catching all `6/6` `Hazardous` test cases while pushing Macro Recall to `87%`.
+
+Full metrics, baselines, and hyperparameter logs across all iterations are in [**docs/experiments.md**](docs/experiments.md).
 
 ---
 
