@@ -57,8 +57,9 @@ Tested on a 20% holdout split (`5,807` rows). SMOTE was used only on the classif
 
 * **Localization**: Filtered to `Mumbai` (`29,040` rows).
 * **Null columns**: Dropped `Temp_80m_C`, `Temp_120m_C`, `Temp_180m_C`, `Wind_Speed_80m_kmh`, `Wind_Speed_120m_kmh`, `UV_Index`, `NH3_ugm3`, and `Inversion_Strength_C` (all empty).
-* **Data leakage**: Dropped `US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25`, `EU_AQI_PM10`, and `PM25_Category_India`.
-* **Zero variance**: Dropped `City`, `State`, and `Temp_Inversion`.
+* **Direct target leakage**: Dropped pre-computed sub-indices and parallel targets (`US_AQI_PM25`, `US_AQI_PM10`, `US_AQI_NO2`, `US_AQI_O3`, `US_AQI_CO`, `EU_AQI`, `EU_AQI_PM25`, `EU_AQI_PM10`, and `PM25_Category_India`).
+* **EPA formula leakage**: Dropped ground-level pollutant concentrations (`PM2_5_ugm3`, `PM10_ugm3`, `PM_Ratio`, `CO_ugm3`, `NO2_ugm3`, `SO2_ugm3`, `O3_ugm3`, and `Dust_ugm3`), retaining satellite `AOD` and meteorology.
+* **Zero variance**: Dropped `City`, `State`, `Temp_Inversion` *(plus constant `Latitude` and `Longitude` in the training pipeline)*.
 * **Missing targets**: Dropped `5` rows where `US_AQI` and `AQI_Category` were null (`29,035` rows left).
 * **Feature engineering**:
   * Dropped `Datetime` since its parts were already separate columns.
