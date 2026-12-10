@@ -71,19 +71,19 @@
 
 ### Iteration 3(RF)
 
-* **Model**: Tuned Random Forest (using SMOTE)
+* **Model**: Tuned Random Forest (`RandomizedSearchCV` on Regressor, `RandomizedSearchCV` + SMOTE Pipeline on Classifier)
 * **Regressor**: `US_AQI`
   * **R2 Score**: `92.11%` (`+8.25%`)
   * **Mean Absolute Error**: `8.54` (`-1.70`) AQI points
-* **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `87.74%` (`+2.33%`)
-  * **Macro Average Recall**: `82%` (`-1%`)
-  * **Macro Average F1-Score**: `82%` (`0%`)
+* **Classification**: `AQI_Category`
+  * **Accuracy Score**: `89.96%` (`+4.55%`)
+  * **Macro Average Recall**: `85%` (`+2%`)
+  * **Macro Average F1-Score**: `83%` (`+1%`)
 * **Insights**:
   * Best Fold's Score:
     * For `Regression` (Using RandomizedSearchCV): `91.1626%`
-    * For `Classification` (Using RandomizedSearchCV): `94.9481%`
-  * For Classification, the model learns more about the minority classes and takes more risks in predicting them compared to baseline RF (`Good` recall jumps from `42%` to `72%`, and `Hazardous` hits `83%` on `5/6` cases).
+    * For `Classification` (Using RandomizedSearchCV + SMOTE Pipeline): `87.1180%`
+  * SMOTE improved generalization (`87.74%` → `89.96%` test accuracy), pushing `Good` recall from `42%` to `82%` while catching `5/6` (`83%`) `Hazardous` cases.
 
 ---
 
