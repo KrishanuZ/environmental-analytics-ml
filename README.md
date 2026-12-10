@@ -11,9 +11,9 @@ This dataset supports two distinct problems, organized as a multi-stage pipeline
 | **v1.0 (Tabular ML)** | **Sensor-Free AQI Estimation** | Meteorology, satellite `AOD`, and calendar/seasonal signals *(ground pollutants excluded to prevent EPA formula leakage)* | Current `US_AQI` (regression) & 6-class `AQI_Category` (classification) | **Active** |
 | **v2.0+** | **Multi-Horizon AQI Forecasting** | Chronological windows of historical weather + raw pollutants (`PM2.5`, `PM10`, gases) | Future `US_AQI` (6–24h ahead) | Planned |
 
-> **Current Focus:** Building and deploying **v1.0 (Sensor-Free AQI Estimation)** with tuned XGBoost models and an interactive Streamlit dashboard.
+> **Current:** Validating **v1.0.0-alpha.1** (leak-free tuned XGBoost models + interactive Streamlit dashboard) ahead of live deployment for **v1.0.0**.
 
-* **Dashboard:** *In Progress*
+* **Dashboard:** Complete (`app.py` running locally via `streamlit run app.py`; live deployment queued for `v1.0.0`).
 
 ---
 
