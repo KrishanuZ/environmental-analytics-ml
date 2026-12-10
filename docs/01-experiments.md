@@ -127,19 +127,18 @@
 
 ### Iteration 4(XGB)
 
-* **Model**: Final Tuned XGB Model (native XGBoost params + `f1_macro` scoring & SMOTE for `Classifier`)
+* **Model**: Final Tuned XGB Model (`RandomizedSearchCV` with native XGBoost regularization, `f1_macro` scoring & SMOTE Pipeline on `Classifier`)
 * **Regressor**: `US_AQI`
   * **R2 Score**: `93.5409%` (`+9.6855%`)
   * **Mean Absolute Error**: `8.6579` (`-1.5825`) AQI points.
   * **Mean Squared Error**: `204.2437`
   * **Best Parameters**: `n_estimators=200`, `learning_rate=0.1`, `max_depth=8`, `min_child_weight=5`, `subsample=0.9`, `colsample_bytree=1.0`, `gamma=0`, `reg_alpha=0.1`, `reg_lambda=0.1`
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `89.7021%` (`+4.2879%`)
+  * **Accuracy Score**: `89.5127%` (`+4.0985%`)
   * **Macro Average Recall**: `87%` (`+4%`)
-  * **Macro F1-Score**: `85%` (`+3%`)
-  * **Best Parameters**: `n_estimators=200`, `learning_rate=0.2`, `max_depth=8`, `min_child_weight=3`, `subsample=1.0`, `colsample_bytree=0.8`, `gamma=0.1`, `reg_alpha=0.1`, `reg_lambda=1`
+  * **Macro Average F1-Score**: `85%` (`+3%`)
+  * **Best Parameters**: `n_estimators=150`, `learning_rate=0.2`, `max_depth=8`, `min_child_weight=5`, `subsample=1.0`, `colsample_bytree=1.0`, `gamma=0.05`, `reg_alpha=0.1`, `reg_lambda=0.1`
 * **Insights**:
-  * Tuning for `f1_macro` gives better recall on `Good` (`0.77` vs `0.75`) and `Unhealthy_Sensitive` (`0.80` vs `0.79`) compared to Iteration 3, while still catching all `6/6` `Hazardous` cases (`100%` recall).
-  * Overall accuracy drops slightly (`89.70%` vs `90.06%`) with a small dip on `Very_Unhealthy` recall (`0.83` vs `0.85`), keeping Macro Recall (`87%`) and Macro F1 (`85%`) tied with Iteration 3.
-  * Regression stays close to Iteration 3, just slightly lower (`93.54%` R2 and `8.66` MAE vs `93.69%` and `8.39`).
+  * **Best Fold's Score (`Classifier`)**: `82.7275%` (reflects leak-free validation folds with `SMOTE` inside `ImbPipeline`).
+  * Moving `SMOTE` inside `ImbPipeline` pushed `Good` minority recall up from `0.77` to `0.83` (`0.93` precision, `0.88` F1) while keeping `100%` recall (`6/6`) on `Hazardous` and `87%` Macro Recall overall.
   
