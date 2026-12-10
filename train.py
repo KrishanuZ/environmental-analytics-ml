@@ -79,15 +79,16 @@ def main() -> None:
     X_train_smote, y_train_smote = smote.fit_resample(X_train_clf, y_train_clf)
 
     clf_model = XGBClassifier(
-        n_estimators=200,
+        n_estimators=150,
         learning_rate=0.2,
         max_depth=8,
-        min_child_weight=3,
+        min_child_weight=5,
         subsample=1.0,
-        colsample_bytree=0.8,
-        gamma=0.1,
+        colsample_bytree=1.0,
+        gamma=0.05,
         reg_alpha=0.1,
-        reg_lambda=1,
+        reg_lambda=0.1,
+        tree_method="hist",
         random_state=42,
     )
     clf_model.fit(X_train_smote, y_train_smote)
