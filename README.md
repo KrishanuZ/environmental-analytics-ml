@@ -19,17 +19,17 @@ This dataset supports two distinct problems, organized as a multi-stage pipeline
 
 ## Model Progression
 
-Models were benchmarked across 9 runs—starting with a single Decision Tree, moving to Random Forest, and the last(10th iteration)finishing with XGBoost—with SMOTE added to the classifier branch to handle rare `Good` and `Hazardous` classes.
+Models were benchmarked across 9 runs—starting with a single Decision Tree, moving to Random Forest, and the last (10th iteration) finishing with XGBoost—with SMOTE added to the classifier branch to handle rare `Good` and `Hazardous` classes.
 
 | Model (Tuned) | R² | MAE | Accuracy | Macro Recall | Macro F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Decision Tree** | `86.36%` | `11.11` | `83.38%` | `76%` | `72%` |
-| **Random Forest** *(+ SMOTE)* | `92.11%` | `8.54` | `87.74%` | `82%` | `82%` |
-| **XGBoost (Final)** *(+ SMOTE)* | `93.54%` | `8.66` | `89.70%` | `87%` | `85%` |
+| **Decision Tree** | `86.36%` | `11.11` | `83.26%` | `76%` | `72%` |
+| **Random Forest** *(+ SMOTE)* | `92.11%` | `8.54` | `89.96%` | `85%` | `83%` |
+| **XGBoost (Final)** *(+ SMOTE)* | `93.54%` | `8.66` | `89.51%` | `87%` | `85%` |
 
 * **Decision Tree:** Useful baseline, but single trees overfit synthetic SMOTE samples and dropped to `72%` Macro F1 after tuning.
-* **Random Forest:** Bagging cut variance sharply (`+5.75%` R², `-2.57` MAE) and handled SMOTE much better (`+10%` Macro F1), though tuning barely moved past the default forest.
-* **XGBoost:** Cleared both models on R², accuracy, and minority-class recall—catching all `6/6` `Hazardous` test cases while pushing Macro Recall to `87%`.
+* **Random Forest:** Bagging cut variance sharply (`+5.75%` R², `-2.57` MAE) and handled SMOTE much better (`+11%` Macro F1), reaching `89.96%` accuracy once SMOTE was scoped inside CV folds.
+* **XGBoost:** Cleared both models on R² (`93.54%`), Macro F1 (`85%`), and minority-class recall—catching all `6/6` `Hazardous` test cases while pushing Macro Recall to `87%`.
 
 Visual charts are in [**docs/02-model-progression.md**](docs/02-model-progression.md), and full iteration logs are in [**docs/01-experiments.md**](docs/01-experiments.md), explaining the making and breaking of the models.
 
@@ -37,24 +37,24 @@ Visual charts are in [**docs/02-model-progression.md**](docs/02-model-progressio
 
 ## Final Model (XGBoost)
 
-Evaluated on an 80/20 train-test split (`5,807` test rows). SMOTE was used only on the classifier's training set, and hyperparameters were tuned with 5-fold `RandomizedSearchCV` (`r2` for regression, `f1_macro` for classification).
+Evaluated on an 80/20 train-test split (`5,807` test rows). SMOTE was applied strictly inside the classifier's training folds via `ImbPipeline`, and hyperparameters were tuned with 5-fold `RandomizedSearchCV` (`r2` for regression, `f1_macro` for classification).
 
 | Model | Target | Results |
 | :--- | :--- | :--- |
 | `XGBRegressor` | `US_AQI` | R²: `93.54%`, MAE: `8.66` AQI points, MSE: `204.24` |
-| `XGBClassifier` | `AQI_Category` | Accuracy: `89.70%`, Macro Recall: `87%`, Macro F1: `85%` |
+| `XGBClassifier` | `AQI_Category` | Accuracy: `89.51%`, Macro Recall: `87%`, Macro F1: `85%` |
 
 * Caught all `6/6` `Hazardous` samples in the test set (`1.00` recall, `0.75` precision).
-* Reached `0.77` recall and `0.93` precision on the `Good` minority class (`65` samples).
+* Reached `0.83` recall and `0.93` precision on the `Good` minority class (`65` samples).
 
 > [!IMPORTANT]
 > **Why this model over Iteration 3 (`90.12%` accuracy)?**
 >
-> Iteration 3(XGBoost) [Iteration 9] scored slightly higher on raw accuracy (`90.12%` vs `89.51%`) and regression (`93.69%` R² / `8.39` MAE), but Iteration 4 was chosen for deployment for three reasons:
+> Iteration 3 (XGBoost, run 9) scored slightly higher on raw accuracy (`90.12%` vs `89.51%`) and regression (`93.69%` R² / `8.39` MAE), but Iteration 4 was chosen for deployment for three reasons:
 >
-> * **Better minority recall:** Optimizing directly for `f1_macro` inside `ImbPipeline` pushed `Good` recall from `0.74` up to `0.83` (`0.88` F1) while keeping `100%` recall on `Hazardous` (`6/6`).
-> * **Explicit regularization:** Iteration 4(XGB) tunes L1/L2 penalties (`reg_alpha`, `reg_lambda`), split pruning (`gamma`), and feature/row subsampling (`colsample_bytree`, `subsample`), which generally generalizes better to unseen weather inputs than an unregularized grid.
-> * **Tiny trade-off:** Giving up `0.61%` accuracy (`35` rows out of `5,807`) is worth prioritizing recall on an imbalanced AQI dataset.
+> * **Better minority recall:** Optimizing directly for `f1_macro` inside `ImbPipeline` pushed `Good` recall from `0.74` up to `0.83` (`0.88` F1) while keeping `1.00` recall on `Hazardous` (`6/6`).
+> * **Explicit regularization:** Iteration 4 tunes L1/L2 penalties (`reg_alpha`, `reg_lambda`), split pruning (`gamma`), and feature/row subsampling (`colsample_bytree`, `subsample`), which generally generalizes better to unseen weather inputs than an unregularized grid.
+> * **Small trade-off:** Giving up `0.61%` accuracy (`35` rows out of `5,807`) is worth prioritizing minority-class recall on an imbalanced AQI dataset.
 
 ![Confusion Matrix](images/07-Final-Confusion-Matrix.png)
 
