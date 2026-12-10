@@ -115,15 +115,15 @@
 
 ### Iteration 3(XGB)
 
-* **Model**: Tuned XGB Model (with SMOTE for `Classifier`)
+* **Model**: Tuned XGB Model (`RandomizedSearchCV` on Regressor, `RandomizedSearchCV` + SMOTE Pipeline on Classifier)
 * **Regressor**: `US_AQI`
-  * **R2 Score**: `93.69%` (`+9.83%`)
-  * **Mean Absolute Error**: `8.39` (`-1.85`) AQI points.
+  * **R2 Score**: `93.69%` (`+0.83%`)
+  * **Mean Absolute Error**: `8.39` (`-1.05`) AQI points.
 * **Classifier**: `AQI_Category`
-  * **Accuracy Score**: `90.06%` (`+4.65%`)
-  * **Macro Average Recall**: `87%` (`+4%`)
+  * **Accuracy Score**: `90.12%` (`+0.71%`)
+  * **Macro Average Recall**: `86%` (`+3%`)
   * **Macro Average F1-Score**: `85%` (`+3%`)
-* **Insights**: The tuned XGBoostClassifier boosts the Macro Recall up to `87%` (while crossing `90%` accuracy), proving it targets and identifies the delicate minority classes rather than defaulting to the majority class.
+* **Insights**: The tuned `XGBClassifier` (with SMOTE inside `ImbPipeline`) pushes accuracy to `90.12%` and Macro Recall to `86%`, catching all `6/6` `Hazardous` cases (`1.00` recall) and `74%` of `Good` cases (`0.94` precision) without CV fold leakage.
 
 ### Iteration 4(XGB)
 
