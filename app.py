@@ -220,7 +220,7 @@ with tab_about:
                 "subsample", "colsample_bytree", "gamma", "reg_alpha", "reg_lambda",
             ],
             "XGBRegressor": [200, 0.1, 8, 5, 0.9, 1.0, 0, 0.1, 0.1],
-            "XGBClassifier": [200, 0.2, 8, 3, 1.0, 0.8, 0.1, 0.1, 1],
+            "XGBClassifier": [150, 0.2, 8, 5, 1.0, 1.0, 0.05, 0.1, 0.1],
         }
     )
     st.table(params_df)
@@ -230,7 +230,7 @@ with tab_about:
         """
         * **Localization**: Filtered to Mumbai (`29,035` usable rows after dropping 5 rows with null targets).
         * **Leakage Removal**: Dropped all derived US/EU AQI sub-indices (`US_AQI_PM25`, `EU_AQI`, `PM25_Category_India`, etc.) so predictions rely strictly on raw pollutant and weather signals.
-        * **Class Imbalance**: SMOTE applied strictly to the classifier's training split; regression trained directly on raw `US_AQI`.
+        * **Class Imbalance**: SMOTE scoped inside `ImbPipeline` during 5-fold CV hyperparameter search and applied strictly to the classifier's training split for final training; regression trained directly on raw `US_AQI`.
         """
     )
     
