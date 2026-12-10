@@ -86,7 +86,6 @@ def main() -> None:
         gamma=0.05,
         reg_alpha=0.1,
         reg_lambda=0.1,
-        tree_method="hist",
         random_state=42,
     )
     clf_model.fit(X_train_smote, y_train_smote)
