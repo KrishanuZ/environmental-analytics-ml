@@ -34,13 +34,11 @@ def main() -> None:
     df = pd.read_csv(DATA_PATH)
     X = df.drop(columns=["US_AQI", "AQI_Category"]).copy()
 
-    # Drop leftover CSV index columns and zero-variance constants (e.g., Latitude, Longitude)
+    # Drop only leftover CSV index columns to preserve exact 49-feature alignment with notebooks
     index_cols = [c for c in X.columns if c.startswith("Unnamed:")]
-    const_cols = [c for c in X.columns if X[c].nunique(dropna=False) <= 1]
-    drop_cols = sorted(set(index_cols + const_cols))
-    if drop_cols:
-        print(f"Dropping non-feature / constant columns: {drop_cols}")
-        X = X.drop(columns=drop_cols)
+    if index_cols:
+        print(f"Dropping index columns: {index_cols}")
+        X = X.drop(columns=index_cols)
     
     # Convert any boolean one-hot columns to int for consistent stats & inference
     bool_cols = X.select_dtypes(include="bool").columns
